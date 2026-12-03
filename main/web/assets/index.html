@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d2d">
+  <title>Relay · Network dashboard</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/js/navigation.js" defer></script>
+  <script src="/js/admin.js" defer></script>
+  <script src="/js/devices.js" defer></script>
+  <script src="/js/settings.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#/overview">Skip to dashboard</a>
+<div class="shell">
+  <dialog class="sidebar" id="navigation-drawer" aria-label="Main menu">
+    <button class="drawer-close" id="menu-close" type="button" aria-label="Close menu" autofocus><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    <a class="brand" href="#/overview" aria-label="Relay home"><span class="brand-icon"><svg class="relay-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8a12 12 0 0 1 16 0M7 12a7.5 7.5 0 0 1 10 0M10 16a3 3 0 0 1 4 0"/><circle cx="12" cy="20" r="1" fill="currentColor" stroke="none"/></svg></span><span>relay<span class="brand-period">.</span></span></a>
+    <p class="sidebar-label">MENU</p>
+    <nav aria-label="Dashboard screens">
+      <a class="nav-link" data-page="overview" href="#/overview"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg> Overview</a>
+      <a class="nav-link" data-page="devices" href="#/devices"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="13" height="11" rx="2"/><path d="M6 20h7M9 15v5"/><rect x="16" y="10" width="5" height="11" rx="1.5"/></svg> Connected devices</a>
+      <a class="nav-link" data-page="network" href="#/network"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="3"/><rect x="3" y="16" width="6" height="5" rx="1.5"/><rect x="15" y="16" width="6" height="5" rx="1.5"/><path d="M12 8v4M6 16v-4h12v4"/></svg> Network details</a>
+      <a class="nav-link" data-page="settings" href="#/settings"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h5m4 0h7M4 17h9m4 0h3"/><circle cx="11" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg> Settings</a>
+    </nav>
+    <div class="sidebar-bottom"><span class="hardware-tag">ESP32</span><small>Local dashboard</small></div>
+  </dialog>
+  <main id="dashboard">
+    <header class="page-header"><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-controls="navigation-drawer" aria-expanded="false"><span></span><span></span><span></span></button><a class="brand navbar-brand" href="#/overview" aria-label="Relay home"><span class="brand-icon"><svg class="relay-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8a12 12 0 0 1 16 0M7 12a7.5 7.5 0 0 1 10 0M10 16a3 3 0 0 1 4 0"/><circle cx="12" cy="20" r="1" fill="currentColor" stroke="none"/></svg></span><span>relay<span class="brand-period">.</span></span></a><div class="live-controls"><span class="live-pill" id="live-state">Connecting…</span><button class="refresh-button" id="refresh" aria-busy="false" type="button" aria-label="Refresh status now" title="Refresh now"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg><span class="sr-only" id="refresh-label">Refresh</span></button></div></header>
+    <div class="page-heading"><h1 id="page-title" tabindex="-1">A clearer connection.</h1><p class="muted" id="page-description">Your repeater, at a glance.</p></div>
+    <div class="notice" id="notice" role="status" hidden></div>
+<section class="screen" id="screen-overview" data-screen="overview" aria-labelledby="page-title">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy"><div class="status-badge neutral" id="sharing-badge">Waiting for device</div><h2 id="hero-title">Let’s get connected.</h2><p id="hero-description">Reading live information from your ESP32 repeater.</p><div class="hero-meta"><span id="hotspot-name">—</span><span class="visibility" id="visibility">—</span></div></div>
+      <div class="network-route" aria-label="Connection route"><div class="route-node"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 28h24v7H8zM13 28V16m14 12V16M9 11q11-10 22 0M14 16q6-6 12 0"/></svg><span>Router</span></div><div class="route-line" id="router-link"></div><div class="route-node repeater-node"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="10" y="10" width="20" height="20" rx="5"/><path d="M16 16h8v8h-8zM15 5v5m10-5v5M15 30v5m10-5v5M5 15h5m-5 10h5m20-10h5m-5 10h5"/></svg><span>ESP32</span></div><div class="route-line" id="client-link"></div><div class="route-node"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="12" y="5" width="17" height="30" rx="4"/><path d="M18 29h5"/></svg><span>Your devices</span></div></div>
+    </section>
+    <section class="metrics" aria-label="Network statistics">
+      <article class="metric"><div class="metric-top"><span>Router signal</span><span class="metric-icon" aria-hidden="true">▥</span></div><p class="metric-value"><span id="signal-value">—</span><small>dBm</small></p><p id="signal-label" class="metric-note">Waiting for signal</p></article>
+      <article class="metric"><div class="metric-top"><span>Connected devices</span><span class="metric-icon" aria-hidden="true">▣</span></div><p class="metric-value"><span id="client-count">—</span><small id="client-limit">/ 4</small></p><p class="metric-note">On your repeater’s hotspot</p></article>
+      <article class="metric"><div class="metric-top"><span>Internet check</span><span class="metric-icon" aria-hidden="true">◎</span></div><p class="metric-value word" id="internet-value">—</p><p class="metric-note">ESP32 check · every 30 seconds</p></article>
+      <article class="metric"><div class="metric-top"><span>Device uptime</span><span class="metric-icon" aria-hidden="true">◷</span></div><p class="metric-value word" id="uptime">—</p><p class="metric-note" id="memory">Memory information pending</p></article>
+    </section>
+      <section class="card signal-card" aria-labelledby="signal-title"><div class="card-header"><div><h2 id="signal-title">Signal history</h2></div><span class="subtle-tag">Last 2 minutes</span></div><div class="chart-container"><div class="chart-labels"><span>−30</span><span>−60</span><span>−90</span></div><svg id="signal-chart" viewBox="0 0 600 160" preserveAspectRatio="none" role="img" aria-label="Router signal samples collected while this page is open"><path class="grid-line" d="M0 10H600M0 80H600M0 150H600"/><polyline id="signal-line" points=""/></svg></div><div class="chart-footer"><span>2 min ago</span><span>Now</span></div><details class="chart-help"><summary>About this chart</summary><p class="chart-caption" id="chart-caption">History starts when you open this page. Signal strength is not a speed test.</p></details></section>
+    <section class="tip placement-tip"><span class="tip-icon" aria-hidden="true">i</span><div><p id="placement-tip">Keep your repeater where it still receives a strong router signal, not at the edge of coverage.</p></div></section>
+</section>
+<section class="screen" id="screen-devices" data-screen="devices" hidden aria-labelledby="page-title">
+    <section class="card devices-card" id="connected-devices" aria-labelledby="devices-title"><div class="card-header"><div><h2 id="devices-title">Connected devices <span class="count-badge" id="device-badge">0</span></h2></div><label class="search"><span class="sr-only">Filter devices by name or MAC address</span><input id="device-search" type="search" placeholder="Find a MAC address…" autocomplete="off" spellcheck="false"></label></div><div class="device-head" aria-hidden="true"><span>DEVICE / MAC ADDRESS</span><span>SIGNAL</span><span>CONNECTION</span></div><div id="device-list"><p class="empty-state">Waiting for device information…</p></div><div class="card-footnote">Private MAC addresses may change.</div></section>
+
+  <p class="admin-hint" id="devices-lock-hint"><a href="#/settings">Unlock editing</a> to manage devices.</p>
+  <section class="card"><div class="card-header"><div><h2>Saved devices &amp; blocklist</h2></div><span class="subtle-tag" id="rule-count">0 / 32</span></div><div id="saved-devices"><p class="empty-state">Unlock editing to view saved rules.</p></div><div class="card-footnote">Blocking applies to this MAC address only.</div></section>
+  <section class="card add-device-card"><div class="card-header"><div><h2>Add device</h2></div></div><form id="add-device-form" class="card-body form-grid"><fieldset id="add-device-fields" disabled><label for="new-device-mac">MAC address<input id="new-device-mac" required maxlength="17" pattern="([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}" placeholder="aa:bb:cc:dd:ee:ff" autocomplete="off"></label><label for="new-device-name">Friendly name<input id="new-device-name" maxlength="32" placeholder="e.g. Living room TV" autocomplete="off"></label><label class="checkbox-label"><input id="new-device-blocked" type="checkbox"> Block this device</label><button class="button primary" type="submit">Save device rule</button></fieldset></form></section>
+  <p id="devices-feedback" class="form-feedback" role="status"></p>
+</section>
+<section class="screen" id="screen-network" data-screen="network" hidden aria-labelledby="page-title">
+      <section class="card detail-card" id="network-details" aria-labelledby="network-title"><div class="card-header"><div><h2 id="network-title">Network details</h2></div><span class="subtle-tag">IPv4</span></div><dl class="details"><div><dt>Upstream network</dt><dd id="router-name">—</dd></div><div><dt>Router connection IP</dt><dd id="router-ip">—</dd></div><div><dt>Router gateway</dt><dd id="gateway">—</dd></div><div><dt>Hotspot address</dt><dd id="ap-ip">—</dd></div><div><dt>DNS server</dt><dd id="dns">—</dd></div><div><dt>Wi-Fi channel</dt><dd id="channel">—</dd></div><div><dt>Internet sharing</dt><dd id="nat-state">—</dd></div></dl></section>
+<p class="network-settings-link"><a href="#/settings">Edit Wi-Fi settings &rarr;</a></p></section>
+
+<section class="screen" id="screen-settings" data-screen="settings" hidden aria-labelledby="page-title">
+  <section class="card admin-card">
+    <div class="card-header"><div><h2>Editing access</h2></div><span class="subtle-tag" id="admin-status">Locked</span></div>
+    <div class="card-body"><form id="admin-form" class="unlock-form"><label for="admin-key">Admin password <small>Unlock settings and device controls.</small></label><div class="input-action"><input id="admin-key" type="password" minlength="8" maxlength="63" required autocomplete="current-password" placeholder="Admin password"><button type="submit" class="button primary">Unlock</button></div></form>
+    <div id="admin-unlocked" hidden><p>Editing enabled for this tab.</p><button class="button secondary" id="admin-lock" type="button">Lock editing</button></div><p class="form-feedback" id="admin-feedback" role="status"></p></div>
+  </section>
+  <form id="settings-form">
+    <fieldset id="settings-fields" disabled>
+      <div class="settings-grid">
+        <section class="card"><div class="card-header"><div><h2>Router Wi-Fi</h2></div><span class="subtle-tag">WPA2</span></div><div class="card-body form-grid">
+          <label for="router-ssid">Network name<input id="router-ssid" name="router_ssid" required maxlength="32" autocomplete="off"></label>
+          <label for="router-password">New password<input id="router-password" name="router_password" type="password" maxlength="63" autocomplete="new-password" placeholder="Leave blank to keep current"><small>8-63 bytes.</small></label>
+        </div></section>
+        <section class="card"><div class="card-header"><div><h2>Hotspot Wi-Fi</h2></div><span class="subtle-tag">WPA2</span></div><div class="card-body form-grid">
+          <label for="ap-ssid">Network name<input id="ap-ssid" name="ap_ssid" required maxlength="32" autocomplete="off"></label>
+          <label for="ap-password">New password<input id="ap-password" name="ap_password" type="password" maxlength="63" autocomplete="new-password" placeholder="Leave blank to keep current"><small>Reconnect after changing the password.</small></label>
+          <label class="switch-row" for="hidden-network"><span>Hide network name<small>Connect by entering the name manually.</small></span><input id="hidden-network" name="hidden" type="checkbox" role="switch"></label>
+        </div></section>
+        <details class="advanced-settings"><summary>Advanced settings<span>Radio, sharing &amp; power</span></summary><div class="settings-grid">
+        <section class="card"><div class="card-header"><div><h2>Radio &amp; access</h2></div></div><div class="card-body form-grid">
+          <label for="max-clients">Device limit<input id="max-clients" name="max_clients" type="number" min="1" max="10" step="1" required><small>1-10 devices.</small></label>
+          <label for="wifi-channel">Fallback Wi-Fi channel<select id="wifi-channel" name="channel"><option value="1">Channel 1</option><option value="2">Channel 2</option><option value="3">Channel 3</option><option value="4">Channel 4</option><option value="5">Channel 5</option><option value="6">Channel 6</option><option value="7">Channel 7</option><option value="8">Channel 8</option><option value="9">Channel 9</option><option value="10">Channel 10</option><option value="11">Channel 11</option></select><small>Follows the router channel when connected.</small></label>
+          <label for="bandwidth">Channel bandwidth<select id="bandwidth" name="bandwidth"><option value="20">20 MHz (recommended)</option><option value="40">40 MHz</option></select><small>20 MHz offers better stability.</small></label>
+        </div></section>
+        <section class="card"><div class="card-header"><div><h2>Sharing &amp; power</h2></div></div><div class="card-body form-grid">
+          <label class="switch-row" for="sharing-enabled"><span>Internet sharing<small>Share the router connection.</small></span><input id="sharing-enabled" name="sharing" type="checkbox" role="switch"></label>
+          <label class="switch-row" for="power-save"><span>Wi-Fi power saving<small>Keep off for best performance.</small></span><input id="power-save" name="power_save" type="checkbox" role="switch"></label>
+          <p class="inline-note">Changes restart the ESP32 and briefly disconnect devices.</p>
+        </div></section>
+        </div></details>
+      </div>
+      <div class="save-bar"><div><strong id="settings-dirty">No unsaved changes</strong><p>Changes apply after restart.</p></div><div class="button-row"><button class="button secondary" id="discard-settings" type="button">Discard</button><button class="button primary" id="save-settings" type="submit">Save &amp; restart</button></div></div>
+    </fieldset>
+    <p id="settings-feedback" class="form-feedback" role="status"></p>
+  </form>
+  <section class="card system-card"><div class="card-header"><div><h2>Device actions</h2></div></div><div class="card-body"><p>Reset restores default Wi-Fi settings. Device rules and admin password stay unchanged.</p><div class="button-row"><button class="button secondary" id="restart-device" type="button" disabled>Restart device</button><button class="button danger" id="restore-defaults" type="button" disabled>Restore network defaults</button></div><p class="form-feedback" id="system-feedback" role="status"></p></div></section>
+</section>
+    <footer><span>relay. <span class="footer-separator">/</span> ESP32 local dashboard</span><div><span id="updated">Not synced yet</span><button id="pause" type="button" class="text-button" aria-pressed="false">Pause updates</button></div></footer>
+    <noscript><p class="notice">Enable JavaScript to display live network information.</p></noscript>
+  </main>
+</div>
+
+<dialog id="confirm-dialog" aria-labelledby="confirm-title"><div class="dialog-body"><h2 id="confirm-title"></h2><p id="confirm-message"></p><div class="button-row"><button type="button" class="button secondary" id="confirm-cancel">Cancel</button><button type="button" class="button primary" id="confirm-accept">Continue</button></div></div></dialog>
+<dialog id="device-dialog" aria-labelledby="device-edit-title"><form id="device-edit-form" class="dialog-body form-grid"><h2 id="device-edit-title">Edit device</h2><label for="edit-device-mac">MAC address<input id="edit-device-mac" readonly></label><label for="edit-device-name">Friendly name<input id="edit-device-name" maxlength="32" autocomplete="off"></label><label class="checkbox-label"><input id="edit-device-blocked" type="checkbox"> Block this MAC address</label><p class="inline-note">Blocking your current device will disconnect this dashboard. You will need another unblocked device or the router-side IP to undo it.</p><p id="device-edit-feedback" class="form-feedback" role="status"></p><div class="button-row"><button type="button" class="button secondary" id="device-edit-cancel">Cancel</button><button type="submit" class="button primary" id="device-edit-save">Save changes</button></div></form></dialog>
+</body>
+</html>

@@ -1,0 +1,49 @@
+# ESP-IDF / CMake generated build directories
+build/
+build-*/
+cmake-build-*/
+/managed_components/
+compile_commands.json
+
+# Keep portable defaults; generated sdkconfig is machine-specific.
+sdkconfig.old
+sdkconfig.*.old
+
+# Arduino / PlatformIO generated output
+.pio/
+*.ino.bin
+*.ino.elf
+*.ino.map
+*.ino.hex
+
+# Python caches and local virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local editor settings and temporary files
+.vscode/
+.idea/
+*.code-workspace
+*.swp
+*.swo
+*~
+*.tmp
+*.log
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local environment secrets (keep example templates)
+.env
+.env.*
+!.env.example
+!.env.sample
+
+sdkconfig
