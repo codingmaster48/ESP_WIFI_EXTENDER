@@ -16,9 +16,9 @@ No separate ESP-IDF library or third-party NAT library is needed. WiFi, HTTPClie
 
 ## Configure and connect
 
-Set the router and hotspot SSIDs and passwords in `src/config/RepeaterConfig.h`. It contains safe placeholders; replace them with your own values before building or uploading.
+Copy `src/config/RepeaterSecrets.example.h` to `src/config/RepeaterSecrets.h` and set the router and hotspot credentials there. The destination file is ignored by Git; do not commit real credentials.
 
-The hotspot is hidden by default (`HIDDEN_HOTSPOT = true`). On your phone choose Add network / Other network, enter the SSID configured as `HOTSPOT_SSID`, select WPA2-Personal, and enter the password configured in `src/config/RepeaterConfig.h`. Set Hidden network to Yes if offered. Some devices display an unnamed hidden network; hiding the name does not hide radio activity.
+The hotspot is hidden by default (`HIDDEN_HOTSPOT = true`). On your phone choose Add network / Other network, enter the SSID configured as `REPEATER_AP_SSID`, select WPA2-Personal, and enter the hotspot password from `src/config/RepeaterSecrets.h`. Set Hidden network to Yes if offered. Some devices display an unnamed hidden network; hiding the name does not hide radio activity.
 
 Clients receive addresses on `192.168.50.0/24` with gateway `192.168.50.1`. The sketch copies the router's IPv4 DNS server into hotspot DHCP offers, checks for subnet overlap, and enables NAPT. If clients joined before DNS was ready, reconnect them to refresh their lease. If your router also uses this subnet, change both `AP_IP` and `LEASE_START` to another subnet.
 
@@ -43,7 +43,8 @@ Keep this whole folder together when opening or copying the sketch. Arduino comp
 | File or directory | Responsibility |
 | --- | --- |
 | `ESP32_WiFi_Repeater.ino` | Setup and loop coordination |
-| `src/config/RepeaterConfig.h` | Credentials, hidden SSID, IP addresses and timing |
+| `src/config/RepeaterConfig.h` | Safe credential fallbacks, hidden SSID, IP addresses and timing |
+| `src/config/RepeaterSecrets.example.h` | Template for ignored local Wi-Fi credentials |
 | `src/wifi/WifiConnection.h/.cpp` | Wi-Fi startup, events and reconnection |
 | `src/sharing/InternetSharing.h/.cpp` | Subnet validation, DHCP DNS and NAPT |
 | `src/diagnostics/Diagnostics.h/.cpp` | Serial status and HTTP connectivity checks |

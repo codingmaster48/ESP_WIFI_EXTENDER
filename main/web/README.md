@@ -99,4 +99,4 @@ The Node suite exercises shipped scripts through a minimal DOM harness: screens,
 
 On the board, verify: settings persist after a power cycle; wrong keys fail; passwords are absent from GET responses; each screen opens independently; rename/block/unblock work; blocked MACs are rejected after restart; invalid settings are rejected; the chosen client limit and radio settings take effect; changing upstream credentials retains local dashboard access; restoring defaults preserves rules/admin password; internet sharing still works. Keep a second unblocked client available when testing blocks.
 
-Local UI preview: `python tools/preview_dashboard.py`. This binds to localhost and uses simulated data plus a preview-only key; it never reads real firmware state.
+Local UI preview: `python tools/preview_dashboard.py`. This uses explicitly simulated data and a documented demo password, never real firmware state.

@@ -7,7 +7,8 @@ main/
   main.c                         ESP-IDF entry point
   CMakeLists.txt                 Explicit list of module source files
   config/
-    repeater_config.h            Credentials, hotspot options, IP and timing settings
+    repeater_config.h            Safe fallback credentials, hotspot options, IP and timing
+    repeater_secrets.example.h   Template for ignored local Wi-Fi credentials
     repeater_config.c            Builds the AP IP configuration
   app/
     repeater_app.h/.c            Startup and periodic application loop
@@ -56,7 +57,7 @@ The existing boot failure behavior is preserved: critical ESP-IDF initialization
 
 | Change | Location |
 | --- | --- |
-| Initial router/hotspot defaults | `config/repeater_config.h` (saved dashboard settings override these) |
+| Local router/hotspot credentials | Copy `config/repeater_secrets.example.h` to ignored `config/repeater_secrets.h` |
 | Persistent setting validation/storage | `settings/settings_store.c` |
 | Saved device rules and blocking | `devices/device_policy.c` |
 | Hidden hotspot, client limit, AP subnet, retry/status intervals | `config/repeater_config.h` |
@@ -80,4 +81,4 @@ idf.py build
 idf.py -p COM3 flash monitor
 ```
 
-The sanitized source distribution uses placeholders for credentials; replace them before building or flashing. The hidden hotspot, NAPT/DNS logic, retry policy, 20 MHz bandwidth and disabled power saving are otherwise preserved. Log tags identify the module.
+Validate hidden-network joining, DHCP address/DNS, client browsing, and router-off/router-on recovery after flashing. Compile success verifies the source/module integration, not on-device networking. Real credentials belong only in the ignored local secrets header; tracked files use placeholders. The hidden hotspot, NAPT/DNS logic, retry policy, 20 MHz bandwidth and disabled power saving are otherwise preserved. Log tags identify the module.

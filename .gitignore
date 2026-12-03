@@ -6,8 +6,13 @@ cmake-build-*/
 compile_commands.json
 
 # Keep portable defaults; generated sdkconfig is machine-specific.
+sdkconfig
 sdkconfig.old
 sdkconfig.*.old
+
+# Local Wi-Fi credentials
+/main/config/repeater_secrets.h
+/arduino/ESP32_WiFi_Repeater/src/config/RepeaterSecrets.h
 
 # Arduino / PlatformIO generated output
 .pio/
@@ -45,5 +50,3 @@ Desktop.ini
 .env.*
 !.env.example
 !.env.sample
-
-sdkconfig

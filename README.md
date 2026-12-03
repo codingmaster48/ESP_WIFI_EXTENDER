@@ -8,11 +8,11 @@ The native firmware is organized by function under `main/`. Start with [main/REA
 
 ## Configuration
 
-Replace the router, hotspot, and admin-password placeholders in `main/config/repeater_config.h` before building. After first boot, use the dashboard Settings screen to save overrides in NVS. The hotspot address and gateway are `192.168.50.1`, with subnet mask `255.255.255.0`.
+For native ESP-IDF, copy `main/config/repeater_secrets.example.h` to the ignored `main/config/repeater_secrets.h` and set your Wi-Fi credentials there. For Arduino, copy `arduino/ESP32_WiFi_Repeater/src/config/RepeaterSecrets.example.h` to the ignored `RepeaterSecrets.h` beside `RepeaterConfig.h`. Keep real credentials only in these ignored files. After first boot, use the dashboard Settings screen to save overrides in NVS. The hotspot address and gateway are `192.168.50.1`, with subnet mask `255.255.255.0`.
 
 The router subnet must not overlap `192.168.50.0/24`. If it does, change `REPEATER_AP_ADDRESS` and `REPEATER_AP_NETMASK` in `main/config/repeater_config.h` (the gateway follows the AP address). Firmware detects overlap and leaves sharing disabled with an error log.
 
-ESP-IDF 5.3.1 supports the public `esp_netif_napt_enable()` API used here. These settings are enabled in `sdkconfig.defaults` for new builds:
+ESP-IDF 5.3.1 supports the public `esp_netif_napt_enable()` API used here. These settings are enabled in `sdkconfig.defaults`:
 
 ```ini
 CONFIG_LWIP_IP_FORWARD=y
@@ -21,7 +21,7 @@ CONFIG_LWIP_IPV4_NAPT=y
 
 ## Connecting to the hidden hotspot
 
-The ESP32 hotspot does not broadcast its name (`ssid_hidden = 1`). On your phone, choose **Add network** or **Other network**, enter the SSID configured as `REPEATER_AP_SSID`, select **WPA2-Personal / WPA2-PSK**, and enter the hotspot password configured in `main/config/repeater_config.h`. If your phone offers **Hidden network**, set it to **Yes**. DHCP and internet sharing work as before.
+The ESP32 hotspot does not broadcast its name (`ssid_hidden = 1`). On your phone, choose **Add network** or **Other network**, enter the SSID configured as `REPEATER_AP_SSID`, select **WPA2-Personal / WPA2-PSK**, and enter the configured hotspot password. If your phone offers **Hidden network**, set it to **Yes**. DHCP and internet sharing work as before.
 
 Some devices may show an unnamed hidden network, and a previously saved network can still appear. Hiding the SSID does not make the radio undetectable.
 
@@ -74,4 +74,4 @@ From a Windows laptop connected to the hotspot, run `ipconfig /all`, `ping 192.1
 
 After flashing the native ESP-IDF firmware, connect to the hidden hotspot and open **http://192.168.50.1** in your browser. The dashboard is self-contained and works without internet access, with separate Overview, Devices, Network and Settings screens. It shows sharing/connection state, router and client RSSI, client MAC addresses, DNS, IP addresses, uptime and free heap. Refresh, pause/resume and MAC-address filtering work locally. The signal chart collects live samples while the page is open; it is not a speed test.
 
-HTML, CSS and JavaScript are separate under `main/web/assets/`. The HTTP server and status API are in `main/web/web_dashboard.c`; authenticated settings and device controls are in `main/web/web_admin.c`. Replace the `REPEATER_ADMIN_PASSWORD` placeholder in `main/config/repeater_config.h` with a unique 8-63-character value before building and flashing; never deploy the placeholder. Settings and device rules survive restarts. See [the web module guide](main/web/README.md) for routes, preview instructions and limitations. This dashboard is currently in the native ESP-IDF firmware; the separate Arduino sketch is unchanged.
+HTML, CSS and JavaScript are separate under `main/web/assets/`. The HTTP server and status API are in `main/web/web_dashboard.c`; authenticated settings and device controls are in `main/web/web_admin.c`. Replace the `REPEATER_ADMIN_PASSWORD` placeholder in `main/config/repeater_config.h` with a unique value before building and flashing. Settings and device rules survive restarts. See [the web module guide](main/web/README.md) for routes, preview instructions and limitations. This dashboard is currently in the native ESP-IDF firmware; the separate Arduino sketch is unchanged.

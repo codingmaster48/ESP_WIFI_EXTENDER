@@ -1,18 +1,30 @@
 #pragma once
 #include "esp_netif.h"
 
-// Replace every SET_/CHANGE_ME placeholder before building or flashing.
+// Local credentials are ignored by Git; the tracked example contains placeholders.
+#if __has_include("repeater_secrets.h")
+#include "repeater_secrets.h"
+#endif
+
 // Use Restore network defaults in Settings to reapply these values.
 // Dashboard editing password (8-63 printable ASCII characters, no spaces).
 // This compiled password overrides the older generated NVS admin key.
 #define REPEATER_ADMIN_PASSWORD "CHANGE_ME_ADMIN_PASSWORD"
 
-#define REPEATER_ROUTER_SSID      "SET_ROUTER_SSID"
-#define REPEATER_ROUTER_PASSWORD      "CHANGE_ME_ROUTER_PASSWORD"
+#ifndef REPEATER_ROUTER_SSID
+#define REPEATER_ROUTER_SSID "SET_ROUTER_SSID"
+#endif
+#ifndef REPEATER_ROUTER_PASSWORD
+#define REPEATER_ROUTER_PASSWORD "CHANGE_ME_ROUTER_PASSWORD"
+#endif
 #define REPEATER_MAX_IMMEDIATE_RETRIES  5
 
-#define REPEATER_AP_SSID        "SET_HOTSPOT_SSID"
-#define REPEATER_AP_PASSWORD        "CHANGE_ME_HOTSPOT_PASSWORD"
+#ifndef REPEATER_AP_SSID
+#define REPEATER_AP_SSID "SET_HOTSPOT_SSID"
+#endif
+#ifndef REPEATER_AP_PASSWORD
+#define REPEATER_AP_PASSWORD "CHANGE_ME_HOTSPOT_PASSWORD"
+#endif
 #define REPEATER_AP_CHANNEL     1
 #define REPEATER_MAX_CLIENTS       4
 
